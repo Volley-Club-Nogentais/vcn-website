@@ -41,6 +41,12 @@ repos:
           - U+20AC  # Allow Euro symbol
           - --allow-codepoint
           - U+FE0F  # Allow one variation selector
+  - repo: https://github.com/renovatebot/pre-commit-hooks
+    rev: 45.43.2
+    hooks:
+      - id: renovate-config-validator
+        args:
+          - --strict
   - repo: local
     hooks:
       - id: app-prettier

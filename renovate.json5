@@ -30,6 +30,17 @@
     // Use vulnerability alerts from osv.dev
     osvVulnerabilityAlerts: true,
 
+    // Track the Hugo version pinned in the GitHub workflows
+    customManagers: [
+        {
+            customType: 'regex',
+            managerFilePatterns: ['/^\\.github/workflows/.+\\.ya?ml$/'],
+            matchStrings: [
+                '# renovate: datasource=(?<datasource>[a-z-]+) depName=(?<depName>[^\\s]+)\\s+hugo-version: \'(?<currentValue>[^\']+)\'',
+            ],
+        },
+    ],
+
     packageRules: [
         {
             description: 'Require a 3-day minimumReleaseAge for version updates (major/minor/patch)',
@@ -68,6 +79,11 @@
             description: 'Group NPM updates',
             matchDatasources: ['npm'],
             groupName: 'NPM',
+        },
+        {
+            description: 'Keep the Hugo version in CI and in the dev container in sync',
+            matchPackageNames: ['gohugoio/hugo', 'docker.io/hugomods/hugo'],
+            groupName: 'Hugo',
         },
     ],
 }

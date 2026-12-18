@@ -1,6 +1,6 @@
 {
     $schema: 'https://docs.renovatebot.com/renovate-schema.json',
-    extends: ['config:recommended'],
+    extends: ['config:recommended', 'helpers:pinGitHubActionDigests'],
 
     // Automatically request reviews
     reviewers: ['hbuyse'],
@@ -9,15 +9,14 @@
     prConcurrentLimit: 5,
     branchConcurrentLimit: 5,
 
-    // Enable the Dependency Dashboard
-    dependencyDashboard: true,
+    // Limit PR noise: only open PRs early on Mondays
+    schedule: ['before 6am on monday'],
 
     // Automatically rebase PRs when the base branch has moved
     rebaseWhen: 'behind-base-branch',
 
-    // Use GitHub Pull Requests for automerge
+    // Use pull requests for automerge (merge method follows the repository settings)
     automergeType: 'pr',
-    automergeStrategy: 'fast-forward',
 
     // Add labels to Renovate PRs
     labels: ['dependencies', 'renovate'],
@@ -69,17 +68,6 @@
             description: 'Group NPM updates',
             matchDatasources: ['npm'],
             groupName: 'NPM',
-        },
-        {
-            description: 'Group HTML updates',
-            matchDatasources: ['html'],
-            groupName: 'HTML',
-        },
-        {
-            // upload-artifact@v4+ and download-artifact@v4+ are not currently supported on GHES
-            matchManagers: ['github-actions'],
-            matchPackageNames: ['actions/upload-artifact', 'actions/download-artifact'],
-            allowedVersions: '<4',
         },
     ],
 }
